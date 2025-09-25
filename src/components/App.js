@@ -1,4 +1,4 @@
-import React, { useState,useReducer } from "react";
+import React, { useState,useReducer,useEffect } from "react";
 import "./../styles/App.css";
 
 
@@ -140,11 +140,73 @@ const states = [{
 
 function App() 
 {
-	// Do not alter/remove main div
+	const [stateIndex,setStateIndex]=useState(0);
+	const [cityIndex,setCityIndex]=useState(0);
+	const [landmarkIndex,setLandmarkIndex]=useState(0);
+
+	useEffect(() => {
+    setCityIndex(0);
+    setLandmarkIndex(0);
+  }, [stateIndex]);
+
+  useEffect(() => {
+    setLandmarkIndex(0);
+  }, [cityIndex]);
+
+  	
+  const selectedState = states[stateIndex];
+  const selectedCity = selectedState.city[cityIndex];
+  const selectedLandmark = selectedCity.landmarks[landmarkIndex];
 	return (
-	<div id="main">
-		
-	</div>
+	 <div id="main">
+      <select
+        id="state"
+        value={stateIndex}
+        onChange={(e) => setStateIndex(Number(e.target.value))}
+      >
+        {states.map((s, idx) => (
+          <option key={idx} value={idx}>
+            {s.name}
+          </option>
+        ))}
+      </select>
+
+      <select
+        id="city"
+        value={cityIndex}
+        onChange={(e) => setCityIndex(Number(e.target.value))}
+      >
+        {selectedState.city.map((c, idx) => (
+          <option key={idx} value={idx}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+
+      <select
+        id="landmark"
+        value={landmarkIndex}
+        onChange={(e) => setLandmarkIndex(Number(e.target.value))}
+      >
+        {selectedCity.landmarks.map((l, idx) => (
+          <option key={idx} value={idx}>
+            {l.name}
+          </option>
+        ))}
+      </select>
+
+      {/* Details */}
+      <div style={{ marginTop: "20px" }}>
+        <div id="state-name"><b>State:</b> {selectedState.name}</div>
+        <div id="state-description">{selectedState.description}</div>
+
+        <div id="city-name"><b>City:</b> {selectedCity.name}</div>
+        <div id="city-description">{selectedCity.description}</div>
+
+        <div id="landmark-name"><b>Landmark:</b> {selectedLandmark.name}</div>
+        <div id="landmark-description">{selectedLandmark.description}</div>
+      </div>
+    </div>
 	);
 }
 
